@@ -1,18 +1,14 @@
-# Subsystem Name
-
-Diagram or picture 
+# Intake
 
 ## Hardware
 
-- Actuators: 
+- Actuators: 1 NEO Vortex Brushless Motor
 - Encoders: 
-- Sensors: 
 - CAN IDs: 
 
 ## Capabilities
 
-- Description of first capability of the subsystem
-- Description of second capability of the subsystem
+- Intake the carrots using several rollers driven by one motor
 
 ## Key Parameters
 
@@ -21,7 +17,7 @@ Diagram or picture
 
 ## Code files
 
-- Subsystem: src/main/java/frc/subsystems/SubsystemName.java
+- Subsystem: src/main/java/frc/subsystems/Intake.java
 - Commands: src/main/java/frc/command/CommandName.java
 
 ## Vendor Dependencies
@@ -42,7 +38,7 @@ Diagram or picture
 
 ## References
 
-- CAD design
+- CAD design: https://cad.onshape.com/documents/5c6bf9fdcc72f4a5d25dd816/w/b55c5bad3b0ebceac0964f26/e/1e23a85558d9cff0cfeb4457
 - Documentation
 - Tutorials
 - videos
