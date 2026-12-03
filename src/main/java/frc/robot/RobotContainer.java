@@ -1,9 +1,15 @@
 package frc.robot;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+
 //import com.pathplanner.lib.commands.PathPlannerAuto;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.commands.IntakeCmd;
+import frc.robot.commands.OuttakeCmd;
+import frc.robot.subsystems.IntakeSubsystem;
+
 
 
 public class RobotContainer {
@@ -12,7 +18,7 @@ public class RobotContainer {
     final CommandXboxController driveController = new CommandXboxController(0);
 
     //Define all subsystems using "IntakeSubsystem IntakeSubsystem = new IntakeSubsystem();"
-    //IntakeSubsystem IntakeSubsystem = new IntakeSubsystem();
+  public IntakeSubsystem intakeSubsystem;
 
 
 
@@ -51,6 +57,8 @@ public class RobotContainer {
   
     //Creates Bindings for controllers
     public RobotContainer() {
+          intakeSubsystem = new IntakeSubsystem();
+
         configureBindings();
     }
 
@@ -68,7 +76,10 @@ public class RobotContainer {
         driveController.a().onTrue((Commands.runOnce(drivebase::zeroGyro)));
          */
         //PUT YOUR COMMANDS in here! Default commands go first.  
-        //manipController.a().whileTrue(new Intake(IntakeSubsystem));
+        manipController.leftTrigger().whileTrue(new IntakeCmd(intakeSubsystem));
+        manipController.rightTrigger().whileTrue(new OuttakeCmd(intakeSubsystem));
+            SmartDashboard.putNumber("test", 1001);
+
 
     }
 
