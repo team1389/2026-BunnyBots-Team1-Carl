@@ -20,13 +20,14 @@ public class IntakeCmd extends Command {
     public void execute() {
         //This gets called when the command does. 
         IntakeSubsystem.setSpeed(1);
-    SmartDashboard.putNumber("targetSpeed", 0);
+        SmartDashboard.putNumber("targetSpeed", 1);
     }
 
     @Override
     public void end(boolean interrupted) {
         //this gets called when the input stops being given. 
         IntakeSubsystem.stop();
+        SmartDashboard.putNumber("targetSpeed", 0);
     }
 
     @Override

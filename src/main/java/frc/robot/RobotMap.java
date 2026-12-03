@@ -10,8 +10,10 @@ public class RobotMap {
 
     //Other Motor Ports
 
+        //public static final int Intake = 1;
+
     //Other CAN id's
-      public static final int IntakeCanID = 0;
+    public static final int IntakeCanID = 1;
 
     
 }
