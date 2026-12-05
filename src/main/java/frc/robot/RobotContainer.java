@@ -1,56 +1,28 @@
 package frc.robot;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+
 //import com.pathplanner.lib.commands.PathPlannerAuto;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.commands.IntakeCmd;
+import frc.robot.commands.OuttakeCmd;
+import frc.robot.subsystems.IntakeSubsystem;
+
 
 
 public class RobotContainer {
     //Define controller ports | DO NOT TOUCH |
-    final CommandXboxController manipController = new CommandXboxController(1);
-    final CommandXboxController driveController = new CommandXboxController(0);
+    final CommandXboxController manipController = new CommandXboxController(0);
 
     //Define all subsystems using "IntakeSubsystem IntakeSubsystem = new IntakeSubsystem();"
-    //IntakeSubsystem IntakeSubsystem = new IntakeSubsystem();
+    public IntakeSubsystem intakeSubsystem;
 
-
-
-    //YAGSL Swerve Data Stream
-
-    /*
-    private final SwerveSubsystem drivebase  = new SwerveSubsystem(new File(Filesystem.getDeployDirectory(),"swerve"));
-    private final TargetingSystem targetingSystem = new TargetingSystem();
-                                                                                                                                                      
-  
-    //Converts driver input into a field-relative ChassisSpeeds that is controlled by angular velocity.
-
-
-    SwerveInputStream driveAngularVelocity = SwerveInputStream.of(drivebase.getSwerveDrive(),
-                                                                    () -> driveController.getLeftY() * -1,
-                                                                    () -> driveController.getLeftX() * -1) 
-                                                                    //Raw axis of rightTriggerAxis is 3 for some reason
-                                                                .withControllerRotationAxis(() -> driveController.getRightTriggerAxis() * -1)
-                                                                .deadband(OperatorConstants.DEADBAND)
-                                                                .scaleTranslation(0.8)
-                                                                .allianceRelativeControl(true);
-    
-    
-    //Clone's the angular velocity input stream and converts it to a fieldRelative input stream.
-    
-    
-    SwerveInputStream driveDirectAngle = driveAngularVelocity.copy().withControllerHeadingAxis(driveController::getRightX,
-                                                                                                driveController::getRightY)
-                                                            .headingWhile(true);
-    
-    //Clone's the angular velocity input stream and converts it to a robotRelative input stream.
-    
-    SwerveInputStream driveRobotOriented = driveAngularVelocity.copy().robotRelative(true)
-                                                                .allianceRelativeControl(false);
-    */
-  
     //Creates Bindings for controllers
     public RobotContainer() {
+        intakeSubsystem = new IntakeSubsystem();
+
         configureBindings();
     }
 
@@ -68,7 +40,9 @@ public class RobotContainer {
         driveController.a().onTrue((Commands.runOnce(drivebase::zeroGyro)));
          */
         //PUT YOUR COMMANDS in here! Default commands go first.  
-        //manipController.a().whileTrue(new Intake(IntakeSubsystem));
+        manipController.leftTrigger().whileTrue(new IntakeCmd(intakeSubsystem));
+        manipController.rightTrigger().whileTrue(new OuttakeCmd(intakeSubsystem));
+
 
     }
 
