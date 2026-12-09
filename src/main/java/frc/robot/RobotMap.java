@@ -12,6 +12,8 @@ public class RobotMap {
 
     //Other CAN id's
       public static final int IntakeCanID = 27;
+      public static final int ArmCanID = 25;
+
 
     
 }
