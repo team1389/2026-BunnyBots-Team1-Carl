@@ -12,8 +12,7 @@ import static edu.wpi.first.units.Units.Degrees;
 
 public class RobotContainer {
     //Define controller ports | DO NOT TOUCH |
-    final CommandXboxController manipController = new CommandXboxController(1);
-    //final CommandXboxController driveController = new CommandXboxController(0);
+    final CommandXboxController manipController = new CommandXboxController(0);
 
     public ArmSubsystem armSubsystem = new ArmSubsystem();
 
