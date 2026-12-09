@@ -7,9 +7,11 @@ import edu.wpi.first.wpilibj2.command.Command;
 
 public class IntakeCmd extends Command {
     public IntakeSubsystem IntakeSubsystem;
+    private final double speed; 
 
-    public IntakeCmd(IntakeSubsystem IntakeSubsystem) {
+    public IntakeCmd(IntakeSubsystem IntakeSubsystem, double speed) {
         this.IntakeSubsystem = IntakeSubsystem;
+        this.speed = speed;
     }
 
     public void initialize(){
@@ -19,7 +21,7 @@ public class IntakeCmd extends Command {
     @Override
     public void execute() {
         //This gets called when the command does. 
-        IntakeSubsystem.setSpeed(1);
+        IntakeSubsystem.setSpeed(speed);
         SmartDashboard.putNumber("targetSpeed", 1);
     }
 

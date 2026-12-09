@@ -40,8 +40,8 @@ public class RobotContainer {
         driveController.a().onTrue((Commands.runOnce(drivebase::zeroGyro)));
          */
         //PUT YOUR COMMANDS in here! Default commands go first.  
-        manipController.leftTrigger().whileTrue(new IntakeCmd(intakeSubsystem));
-        manipController.rightTrigger().whileTrue(new OuttakeCmd(intakeSubsystem));
+        manipController.leftTrigger().whileTrue(new IntakeCmd(intakeSubsystem, 1));
+        manipController.rightTrigger().whileTrue(new IntakeCmd(intakeSubsystem, -1));
 
 
     }
