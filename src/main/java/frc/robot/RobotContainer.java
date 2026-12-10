@@ -1,13 +1,10 @@
 package frc.robot;
 
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-
 //import com.pathplanner.lib.commands.PathPlannerAuto;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.commands.IntakeCmd;
-import frc.robot.commands.OuttakeCmd;
 import frc.robot.subsystems.IntakeSubsystem;
 
 
